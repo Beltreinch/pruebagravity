@@ -1,0 +1,2304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>eDEL Powered by BMW — Movilidad Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ══════════════════════════════════════════
+   CSS VARIABLES — BRAND TOKENS
+══════════════════════════════════════════ */
+:root {
+  --midnight: #1c1e2e;
+  --midnight-deep: #131520;
+  --midnight-mid: #272757;
+  --copper: #C47A2C;
+  --copper-light: #d9913c;
+  --copper-glow: rgba(196, 122, 44, 0.18);
+  --white: #ffffff;
+  --off-white: #f7f6f2;
+  --grey-light: #e8e6e0;
+  --grey-mid: #9a9590;
+  --grey-dark: #4a4845;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Outfit', sans-serif;
+  --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  --radius: 2px;
+  --max-width: 1320px;
+}
+
+/* ══════════════════════════════════════════
+   RESET & BASE
+══════════════════════════════════════════ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--white);
+  color: var(--midnight);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+button { border: none; cursor: pointer; font-family: var(--font-body); }
+ul { list-style: none; }
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* ══════════════════════════════════════════
+   NAVIGATION
+══════════════════════════════════════════ */
+.edel-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(19, 21, 32, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(196, 122, 44, 0.15);
+  transition: var(--transition);
+}
+
+.nav-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  gap: 2rem;
+}
+
+/* Logo SVG inline */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.nav-logo .logo-symbol {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+}
+
+.nav-logo .logo-wordmark {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.nav-logo .logo-name {
+  font-family: var(--font-body);
+  font-size: 1.4rem;
+  font-weight: 300;
+  letter-spacing: 0.22em;
+  color: var(--white);
+  text-transform: uppercase;
+}
+
+.nav-logo .logo-sub {
+  font-family: var(--font-body);
+  font-size: 0.55rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: var(--copper);
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2.2rem;
+}
+
+.nav-links a {
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.72);
+  transition: color var(--transition);
+  white-space: nowrap;
+}
+
+.nav-links a:hover { color: var(--copper); }
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  flex-shrink: 0;
+}
+
+.nav-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.7);
+  transition: var(--transition);
+}
+.nav-icon-btn:hover {
+  background: rgba(196,122,44,0.15);
+  border-color: var(--copper);
+  color: var(--copper);
+}
+
+.btn-reservar-nav {
+  padding: 0.55rem 1.6rem;
+  background: transparent;
+  border: 1px solid var(--copper);
+  color: var(--copper);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.btn-reservar-nav:hover {
+  background: var(--copper);
+  color: var(--midnight-deep);
+}
+
+/* ══════════════════════════════════════════
+   HERO
+══════════════════════════════════════════ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  padding-top: 72px;
+}
+
+/* Left Panel — content */
+.hero-left {
+  background: var(--midnight-deep);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 60px 80px 80px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-left::after {
+  content: '';
+  position: absolute;
+  right: -1px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--copper) 40%, var(--copper) 60%, transparent);
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.4rem 1rem;
+  border: 1px solid rgba(196, 122, 44, 0.4);
+  background: rgba(196, 122, 44, 0.06);
+  margin-bottom: 2.5rem;
+  width: fit-content;
+}
+
+.hero-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--copper);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+.hero-badge span {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--copper);
+}
+
+.hero-headline {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 4.5vw, 4.2rem);
+  font-weight: 300;
+  line-height: 1.12;
+  color: var(--white);
+  margin-bottom: 1.8rem;
+  letter-spacing: -0.01em;
+}
+
+.hero-headline em {
+  font-style: italic;
+  color: var(--copper);
+}
+
+.hero-subtitle {
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: rgba(255,255,255,0.58);
+  line-height: 1.85;
+  max-width: 440px;
+  margin-bottom: 3rem;
+}
+
+.hero-cta-group {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 4rem;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  padding: 1rem 2.4rem;
+  background: var(--copper);
+  color: var(--midnight-deep);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: var(--transition);
+  border-radius: var(--radius);
+}
+
+.btn-primary:hover {
+  background: var(--copper-light);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 32px rgba(196,122,44,0.35);
+}
+
+.btn-outline-white {
+  padding: 1rem 2.4rem;
+  background: transparent;
+  color: rgba(255,255,255,0.82);
+  border: 1px solid rgba(255,255,255,0.22);
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: var(--transition);
+  border-radius: var(--radius);
+}
+
+.btn-outline-white:hover {
+  border-color: rgba(255,255,255,0.6);
+  color: var(--white);
+}
+
+.hero-stats {
+  display: flex;
+  gap: 0;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 2.5rem;
+}
+
+.hero-stat {
+  flex: 1;
+  padding-right: 2rem;
+}
+
+.hero-stat + .hero-stat {
+  padding-left: 2rem;
+  padding-right: 2rem;
+  border-left: 1px solid rgba(255,255,255,0.08);
+}
+
+.hero-stat-number {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 300;
+  color: var(--copper);
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+
+.hero-stat-label {
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.42);
+  text-transform: uppercase;
+}
+
+/* Right Panel — image */
+.hero-right {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-img {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, rgba(19,21,32,0.3) 0%, transparent 30%),
+    url('https://images.unsplash.com/photo-1555215695-3004980ad54e?w=1200&q=80&fit=crop') center/cover no-repeat;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(19,21,32,0.4) 0%, rgba(39,39,87,0.15) 100%);
+}
+
+.hero-corner-badge {
+  position: absolute;
+  bottom: 40px;
+  right: 40px;
+  background: rgba(19,21,32,0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(196,122,44,0.3);
+  padding: 1.2rem 1.8rem;
+  z-index: 2;
+}
+
+.hero-corner-badge .cb-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--copper);
+  margin-bottom: 0.4rem;
+}
+
+.hero-corner-badge .cb-model {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 300;
+  color: var(--white);
+}
+
+/* ══════════════════════════════════════════
+   BOOKING BAR
+══════════════════════════════════════════ */
+.booking-bar {
+  background: var(--midnight);
+  border-bottom: 1px solid rgba(196,122,44,0.2);
+  padding: 0;
+}
+
+.booking-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  min-height: 80px;
+}
+
+.booking-field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.2rem 1.8rem;
+  border-right: 1px solid rgba(255,255,255,0.06);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.booking-field:hover { background: rgba(196,122,44,0.05); }
+
+.booking-field label {
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--copper);
+  margin-bottom: 0.3rem;
+}
+
+.booking-field .bf-value {
+  font-size: 0.88rem;
+  font-weight: 300;
+  color: rgba(255,255,255,0.55);
+}
+
+.booking-submit {
+  padding: 0 2.4rem;
+  background: var(--copper);
+  color: var(--midnight-deep);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: var(--transition);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.booking-submit:hover { background: var(--copper-light); }
+
+/* ══════════════════════════════════════════
+   SECTION COMMONS
+══════════════════════════════════════════ */
+.section-tag {
+  display: inline-block;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--copper);
+  margin-bottom: 1rem;
+}
+
+.section-tag-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1rem;
+}
+
+.section-tag-line::before {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: var(--copper);
+}
+
+.section-header {
+  margin-bottom: 4rem;
+}
+
+.section-header.centered {
+  text-align: center;
+}
+
+.section-header.centered .section-tag-line {
+  justify-content: center;
+}
+
+.section-header.centered .section-tag-line::before { display: none; }
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 3.5vw, 3.4rem);
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--midnight-deep);
+  margin-bottom: 1rem;
+}
+
+.section-title-light {
+  color: var(--white);
+}
+
+.section-desc {
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--grey-mid);
+  line-height: 1.85;
+  max-width: 560px;
+}
+
+.section-desc.centered { margin: 0 auto; }
+
+/* Section spacings */
+.section-light { background: var(--white); padding: 100px 0; }
+.section-off { background: var(--off-white); padding: 100px 0; }
+.section-dark { background: var(--midnight-deep); padding: 100px 0; }
+.section-mid { background: var(--midnight); padding: 100px 0; }
+
+/* ══════════════════════════════════════════
+   FLEET SECTION
+══════════════════════════════════════════ */
+.fleet-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5px;
+}
+
+.vehicle-card {
+  background: var(--white);
+  border: 1px solid var(--grey-light);
+  overflow: hidden;
+  transition: var(--transition);
+  position: relative;
+}
+
+.vehicle-card:hover {
+  border-color: rgba(196,122,44,0.4);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+  transform: translateY(-4px);
+}
+
+.vehicle-image {
+  height: 240px;
+  overflow: hidden;
+  position: relative;
+}
+
+.vehicle-image img,
+.vehicle-image-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.vehicle-card:hover .vehicle-image-bg { transform: scale(1.04); }
+
+.vehicle-img-1 {
+  background: linear-gradient(135deg, #1c1e2e 0%, #2d2f45 100%),
+    url('https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800&q=80') center/cover;
+  background-blend-mode: overlay;
+}
+
+.vehicle-img-2 {
+  background: linear-gradient(135deg, #1f2035 0%, #303260 100%),
+    url('https://images.unsplash.com/photo-1617469767053-d3b523a0b982?w=800&q=80') center/cover;
+  background-blend-mode: overlay;
+}
+
+.vehicle-img-3 {
+  background: linear-gradient(135deg, #0f1020 0%, #1c1e40 100%),
+    url('https://images.unsplash.com/photo-1616422285623-13ff0162193c?w=800&q=80') center/cover;
+  background-blend-mode: overlay;
+}
+
+.vehicle-image-bg {
+  position: absolute;
+  inset: 0;
+}
+
+/* Placeholder car SVGs */
+.car-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vehicle-badge-top {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 0.3rem 0.8rem;
+  background: rgba(19,21,32,0.8);
+  border: 1px solid rgba(196,122,44,0.5);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--copper);
+  z-index: 2;
+}
+
+.vehicle-body {
+  padding: 2rem 1.8rem 2.2rem;
+}
+
+.vehicle-name {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--midnight-deep);
+  margin-bottom: 0.6rem;
+  line-height: 1.2;
+}
+
+.vehicle-desc {
+  font-size: 0.84rem;
+  font-weight: 300;
+  color: var(--grey-mid);
+  line-height: 1.75;
+  margin-bottom: 1.6rem;
+}
+
+.vehicle-specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem 1rem;
+  padding: 1.4rem 0;
+  border-top: 1px solid var(--grey-light);
+  border-bottom: 1px solid var(--grey-light);
+  margin-bottom: 1.6rem;
+}
+
+.spec {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.spec-key {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--grey-mid);
+}
+
+.spec-val {
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--midnight);
+}
+
+.btn-vehicle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 0.85rem 1.4rem;
+  background: transparent;
+  border: 1px solid var(--grey-light);
+  color: var(--midnight);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: var(--transition);
+}
+
+.btn-vehicle:hover {
+  border-color: var(--copper);
+  background: var(--copper);
+  color: var(--white);
+}
+
+.btn-vehicle svg { margin-left: auto; transition: transform var(--transition); }
+.btn-vehicle:hover svg { transform: translateX(4px); }
+
+/* ══════════════════════════════════════════
+   SERVICES SECTION
+══════════════════════════════════════════ */
+.services-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.services-left { position: sticky; top: 100px; }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--grey-light);
+}
+
+.service-card {
+  background: var(--white);
+  padding: 2.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: var(--transition);
+  cursor: default;
+}
+
+.service-card:hover {
+  background: var(--midnight-deep);
+}
+
+.service-card:hover .service-icon-wrap { background: rgba(196,122,44,0.15); border-color: var(--copper); }
+.service-card:hover .service-icon-wrap svg { stroke: var(--copper); }
+.service-card:hover .service-title { color: var(--white); }
+.service-card:hover .service-desc { color: rgba(255,255,255,0.55); }
+.service-card:hover .service-feature { color: rgba(255,255,255,0.5); border-color: rgba(255,255,255,0.06); }
+.service-card:hover .service-cta { border-color: rgba(196,122,44,0.4); color: var(--copper); }
+
+.service-icon-wrap {
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--grey-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.service-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--midnight-deep);
+  line-height: 1.2;
+  transition: color var(--transition);
+}
+
+.service-desc {
+  font-size: 0.84rem;
+  font-weight: 300;
+  color: var(--grey-mid);
+  line-height: 1.75;
+  transition: color var(--transition);
+}
+
+.service-features-list { margin-top: auto; }
+
+.service-feature {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--grey-dark);
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--grey-light);
+  transition: var(--transition);
+}
+
+.service-feature::before {
+  content: '';
+  width: 16px;
+  height: 1px;
+  background: var(--copper);
+  flex-shrink: 0;
+}
+
+.service-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.65rem 1.2rem;
+  border: 1px solid var(--grey-light);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--midnight);
+  transition: var(--transition);
+  margin-top: 0.5rem;
+  width: fit-content;
+}
+
+/* Service card 5th — full width */
+.services-grid-row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--grey-light);
+  margin-top: 1px;
+}
+
+/* ══════════════════════════════════════════
+   PROCESS SECTION
+══════════════════════════════════════════ */
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  position: relative;
+}
+
+.process-grid::before {
+  content: '';
+  position: absolute;
+  top: 38px;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--copper) 20%, var(--copper) 80%, transparent);
+  opacity: 0.4;
+  z-index: 0;
+}
+
+.process-step {
+  text-align: center;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.step-circle {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 1px solid rgba(196,122,44,0.5);
+  background: var(--midnight-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 2rem;
+  position: relative;
+}
+
+.step-circle::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(196,122,44,0.12);
+}
+
+.step-num {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 300;
+  color: var(--copper);
+}
+
+.step-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--white);
+  margin-bottom: 0.8rem;
+}
+
+.step-desc {
+  font-size: 0.83rem;
+  font-weight: 300;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.8;
+}
+
+/* ══════════════════════════════════════════
+   APP SECTION
+══════════════════════════════════════════ */
+.app-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 100px;
+  align-items: center;
+}
+
+.app-phone-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.app-phone-glow {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(196,122,44,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.app-phone {
+  width: 240px;
+  background: var(--midnight-deep);
+  border-radius: 36px;
+  border: 1px solid rgba(196,122,44,0.25);
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04);
+}
+
+.app-phone-notch {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 60px;
+}
+
+.app-phone-notch-bar {
+  width: 80px;
+  height: 5px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 3px;
+}
+
+.app-screen {
+  background: var(--midnight);
+  margin: 0 8px 8px;
+  border-radius: 28px;
+  overflow: hidden;
+  min-height: 400px;
+  padding: 1.2rem;
+}
+
+.app-screen-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+
+.app-screen-logo-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--copper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-screen-brand {
+  font-size: 0.8rem;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  color: var(--white);
+}
+
+.app-screen-map {
+  background: #1a1f35;
+  border-radius: 12px;
+  height: 140px;
+  margin-bottom: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.map-grid-h, .map-grid-v {
+  position: absolute;
+  background: rgba(196,122,44,0.08);
+}
+.map-grid-h { left: 0; right: 0; height: 1px; }
+.map-grid-h:nth-child(1) { top: 33%; }
+.map-grid-h:nth-child(2) { top: 66%; }
+.map-grid-v { top: 0; bottom: 0; width: 1px; }
+.map-grid-v:nth-child(3) { left: 33%; }
+.map-grid-v:nth-child(4) { left: 66%; }
+
+.map-route {
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: linear-gradient(to right, var(--copper), rgba(196,122,44,0.3));
+  transform: translateY(-50%) rotate(-5deg);
+}
+
+.map-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--copper);
+  border: 2px solid var(--white);
+  top: 50%;
+  left: 15%;
+  transform: translate(-50%, -50%);
+}
+
+.map-dest {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(196,122,44,0.4);
+  border: 1px solid var(--copper);
+  top: 40%;
+  right: 15%;
+  transform: translate(50%, -50%);
+}
+
+.app-notification {
+  background: rgba(196,122,44,0.08);
+  border: 1px solid rgba(196,122,44,0.2);
+  border-radius: 10px;
+  padding: 0.8rem;
+  margin-bottom: 0.8rem;
+}
+
+.app-notif-title {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--copper);
+  margin-bottom: 0.2rem;
+}
+
+.app-notif-body {
+  font-size: 0.68rem;
+  color: rgba(255,255,255,0.6);
+}
+
+.app-options {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.app-option {
+  flex: 1;
+  padding: 0.5rem;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 8px;
+  text-align: center;
+  font-size: 0.58rem;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: 0.06em;
+}
+
+.app-option.active {
+  background: rgba(196,122,44,0.12);
+  border-color: var(--copper);
+  color: var(--copper);
+}
+
+/* App content */
+.app-content { color: var(--white); }
+
+.app-tagline {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 2.5vw, 2.4rem);
+  font-weight: 300;
+  line-height: 1.25;
+  color: var(--white);
+  margin-bottom: 1.2rem;
+}
+
+.app-tagline em { font-style: italic; color: var(--copper); }
+
+.app-body {
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.85;
+  margin-bottom: 2.5rem;
+}
+
+.app-features {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 2.5rem;
+}
+
+.app-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  font-size: 0.86rem;
+  color: rgba(255,255,255,0.65);
+  font-weight: 300;
+}
+
+.app-feature-item::before {
+  content: '';
+  width: 20px;
+  height: 1px;
+  background: var(--copper);
+  flex-shrink: 0;
+}
+
+.app-store-group {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.store-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0.8rem 1.4rem;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: var(--white);
+  font-size: 0.8rem;
+  transition: var(--transition);
+}
+
+.store-btn:hover {
+  border-color: var(--copper);
+  background: rgba(196,122,44,0.08);
+}
+
+.store-btn svg { opacity: 0.7; }
+
+/* ══════════════════════════════════════════
+   TESTIMONIALS / TRUST
+══════════════════════════════════════════ */
+.trust-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(255,255,255,0.06);
+}
+
+.trust-card {
+  background: var(--midnight);
+  padding: 3rem 2.5rem;
+  transition: var(--transition);
+}
+
+.trust-card:hover {
+  background: rgba(196,122,44,0.06);
+}
+
+.trust-stars {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 1.5rem;
+}
+
+.star { color: var(--copper); font-size: 0.9rem; }
+
+.trust-quote {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(255,255,255,0.82);
+  line-height: 1.65;
+  margin-bottom: 1.8rem;
+}
+
+.trust-author {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.trust-name {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--copper);
+  letter-spacing: 0.08em;
+}
+
+.trust-role {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.35);
+  font-weight: 300;
+}
+
+/* ══════════════════════════════════════════
+   FAQ
+══════════════════════════════════════════ */
+.faq-layout {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--grey-light);
+  overflow: hidden;
+}
+
+.faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.6rem 0;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--midnight);
+  user-select: none;
+  transition: color var(--transition);
+}
+
+.faq-question:hover { color: var(--copper); }
+
+.faq-icon {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--grey-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: var(--transition);
+  font-size: 1.2rem;
+  color: var(--copper);
+  font-weight: 300;
+}
+
+.faq-item.open .faq-icon {
+  background: var(--copper);
+  border-color: var(--copper);
+  color: var(--white);
+  transform: rotate(45deg);
+}
+
+.faq-answer {
+  font-size: 0.88rem;
+  font-weight: 300;
+  color: var(--grey-mid);
+  line-height: 1.85;
+  padding-bottom: 1.6rem;
+  display: none;
+}
+
+.faq-item.open .faq-answer { display: block; }
+
+.faq-cta-block {
+  text-align: center;
+  margin-top: 4rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--grey-light);
+}
+
+.faq-cta-text {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 300;
+  color: var(--midnight-deep);
+  margin-bottom: 1.8rem;
+}
+
+/* ══════════════════════════════════════════
+   CTA BAND
+══════════════════════════════════════════ */
+.cta-band {
+  background: var(--midnight-deep);
+  padding: 80px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-band::before {
+  content: 'eDEL';
+  position: absolute;
+  right: -2%;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-display);
+  font-size: 22vw;
+  font-weight: 200;
+  color: rgba(255,255,255,0.015);
+  line-height: 1;
+  pointer-events: none;
+  letter-spacing: -0.05em;
+}
+
+.cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4rem;
+  position: relative;
+}
+
+.cta-text .tag { font-size: 0.62rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--copper); margin-bottom: 1rem; display: block; }
+
+.cta-headline {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3vw, 3rem);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.2;
+}
+
+.cta-sub {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.45);
+  font-weight: 300;
+  margin-top: 0.8rem;
+  max-width: 400px;
+}
+
+.cta-actions {
+  display: flex;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+.footer {
+  background: var(--midnight-deep);
+  border-top: 1px solid rgba(196,122,44,0.1);
+}
+
+.footer-top {
+  padding: 80px 0 60px;
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 1fr 1fr;
+  gap: 60px;
+}
+
+.footer-brand-desc {
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: rgba(255,255,255,0.38);
+  line-height: 1.85;
+  margin: 1.8rem 0;
+  max-width: 280px;
+}
+
+.footer-social {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.social-btn {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.45);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.social-btn:hover {
+  border-color: var(--copper);
+  color: var(--copper);
+}
+
+.footer-col-title {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--copper);
+  margin-bottom: 1.5rem;
+}
+
+.footer-links { display: flex; flex-direction: column; gap: 0.75rem; }
+
+.footer-link {
+  font-size: 0.82rem;
+  font-weight: 300;
+  color: rgba(255,255,255,0.4);
+  transition: color var(--transition);
+  cursor: pointer;
+}
+
+.footer-link:hover { color: rgba(255,255,255,0.85); }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding: 1.8rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.footer-copy {
+  font-size: 0.74rem;
+  color: rgba(255,255,255,0.25);
+  font-weight: 300;
+}
+
+.footer-bottom-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.footer-bottom-link {
+  font-size: 0.74rem;
+  color: rgba(255,255,255,0.25);
+  transition: color var(--transition);
+  cursor: pointer;
+  font-weight: 300;
+}
+
+.footer-bottom-link:hover { color: rgba(255,255,255,0.6); }
+
+/* ══════════════════════════════════════════
+   UTILITIES
+══════════════════════════════════════════ */
+.divider-line {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--copper) 30%, var(--copper) 70%, transparent);
+  opacity: 0.2;
+  margin: 0;
+}
+
+/* Fade in animation */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-in {
+  animation: fadeInUp 0.7s ease forwards;
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.22s; }
+.delay-3 { animation-delay: 0.34s; }
+.delay-4 { animation-delay: 0.46s; }
+
+/* ══════════════════════════════════════════
+   MEDIA QUERIES
+══════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { height: 400px; position: relative; }
+  .hero-img { position: absolute; inset: 0; }
+  .hero-left { padding: 80px 40px 60px; }
+  .fleet-grid { grid-template-columns: 1fr; }
+  .services-layout { grid-template-columns: 1fr; gap: 40px; }
+  .services-left { position: static; }
+  .services-grid, .services-grid-row2 { grid-template-columns: 1fr; }
+  .process-grid { grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .process-grid::before { display: none; }
+  .app-layout { grid-template-columns: 1fr; }
+  .app-phone-wrap { margin-bottom: 3rem; }
+  .trust-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .cta-inner { flex-direction: column; text-align: center; }
+  .cta-sub { margin: 0.8rem auto 0; }
+}
+
+@media (max-width: 768px) {
+  .container { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hero-left { padding: 80px 24px 60px; }
+  .hero-stats { flex-direction: column; gap: 1.5rem; }
+  .hero-stat + .hero-stat { border-left: none; padding-left: 0; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 1.5rem; }
+  .booking-inner { flex-direction: column; gap: 0; }
+  .booking-field { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .booking-submit { padding: 1.2rem; }
+  .process-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; gap: 3rem; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .section-light, .section-off, .section-dark, .section-mid { padding: 60px 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ══════════════════════════════════════════
+     NAVIGATION
+══════════════════════════════════════════ -->
+<header class="edel-nav">
+  <nav class="nav-inner">
+
+    <!-- Logo -->
+    <a href="#" class="nav-logo">
+      <!-- Hourglass SVG icon -->
+      <svg class="logo-symbol" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="19" stroke="#C47A2C" stroke-width="1"/>
+        <path d="M12 8h16l-7.5 10L12 8z" stroke="white" stroke-width="1.2" fill="none"/>
+        <path d="M12 32h16l-7.5-10L12 32z" stroke="white" stroke-width="1.2" fill="none"/>
+        <line x1="12" y1="8" x2="28" y2="8" stroke="white" stroke-width="1.2"/>
+        <line x1="12" y1="32" x2="28" y2="32" stroke="white" stroke-width="1.2"/>
+        <line x1="20" y1="18" x2="16" y2="22" stroke="white" stroke-width="1"/>
+        <line x1="20" y1="18" x2="24" y2="22" stroke="white" stroke-width="1"/>
+      </svg>
+      <div class="logo-wordmark">
+        <span class="logo-name">eDEL</span>
+        <span class="logo-sub">Powered by BMW</span>
+      </div>
+    </a>
+
+    <!-- Nav links -->
+    <ul class="nav-links">
+      <li><a href="#flota">Servicios</a></li>
+      <li><a href="#servicios">Experiencia</a></li>
+      <li><a href="#servicios">Empresas</a></li>
+      <li><a href="#ciudades">Ciudades</a></li>
+      <li><a href="#app">App</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+
+    <!-- Actions -->
+    <div class="nav-actions">
+      <!-- User icon -->
+      <div class="nav-icon-btn" title="Área privada">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+        </svg>
+      </div>
+      <button class="btn-reservar-nav">Reservar</button>
+    </div>
+
+  </nav>
+</header>
+
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section class="hero" id="inicio">
+
+  <!-- Left: content -->
+  <div class="hero-left">
+
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      <span>Disponible · Barcelona · Madrid · Valencia</span>
+    </div>
+
+    <h1 class="hero-headline animate-in">
+      El tiempo no<br>se detiene.<br><em>Tú, tampoco.</em>
+    </h1>
+
+    <p class="hero-subtitle animate-in delay-1">
+      eDEL redefine el transfer ejecutivo. Movilidad premium Powered by BMW donde cada trayecto es una extensión de tu entorno de trabajo.
+    </p>
+
+    <div class="hero-cta-group animate-in delay-2">
+      <button class="btn-primary">Reservar ahora</button>
+      <button class="btn-outline-white">Conocer la flota</button>
+    </div>
+
+    <div class="hero-stats animate-in delay-3">
+      <div class="hero-stat">
+        <div class="hero-stat-number">+2K</div>
+        <div class="hero-stat-label">Traslados completados</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number">15'</div>
+        <div class="hero-stat-label">Espera garantizada sin cargo</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-number">4.9</div>
+        <div class="hero-stat-label">Valoración media</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Right: BMW image -->
+  <div class="hero-right">
+    <div class="hero-img"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-corner-badge">
+      <div class="cb-label">Flota exclusiva</div>
+      <div class="cb-model">BMW Serie 7</div>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     BOOKING BAR
+══════════════════════════════════════════ -->
+<div class="booking-bar">
+  <div class="booking-inner">
+    <div class="booking-field">
+      <label>Origen</label>
+      <span class="bf-value">¿Desde dónde?</span>
+    </div>
+    <div class="booking-field">
+      <label>Destino</label>
+      <span class="bf-value">¿Adónde vas?</span>
+    </div>
+    <div class="booking-field">
+      <label>Fecha</label>
+      <span class="bf-value">Selecciona fecha</span>
+    </div>
+    <div class="booking-field">
+      <label>Hora de recogida</label>
+      <span class="bf-value">--:--</span>
+    </div>
+    <button class="booking-submit">Consultar disponibilidad</button>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     FLOTA
+══════════════════════════════════════════ -->
+<section class="section-off" id="flota">
+  <div class="container">
+
+    <div class="section-header">
+      <div class="section-tag-line">
+        <span class="section-tag">Flota exclusiva</span>
+      </div>
+      <h2 class="section-title">Nuestra flota BMW Serie 7</h2>
+      <p class="section-desc">Cada vehículo ha sido configurado para el directivo en movimiento. Tecnología de vanguardia, confort absoluto y la garantía BMW en cada kilómetro.</p>
+    </div>
+
+    <div class="fleet-grid">
+
+      <!-- Vehículo 1 -->
+      <div class="vehicle-card">
+        <div class="vehicle-image">
+          <div class="vehicle-image-bg vehicle-img-1"></div>
+          <span class="vehicle-badge-top">Berlina Executive</span>
+          <!-- Placeholder car visual -->
+          <div class="car-placeholder">
+            <svg width="180" height="60" viewBox="0 0 220 70" fill="none" xmlns="http://www.w3.org/2000/svg" opacity="0.35">
+              <rect x="20" y="28" width="180" height="28" rx="4" fill="white"/>
+              <path d="M40 28 L70 8 L150 8 L180 28" fill="white" opacity="0.6"/>
+              <circle cx="55" cy="56" r="12" fill="none" stroke="white" stroke-width="2"/>
+              <circle cx="165" cy="56" r="12" fill="none" stroke="white" stroke-width="2"/>
+              <circle cx="55" cy="56" r="5" fill="white" opacity="0.4"/>
+              <circle cx="165" cy="56" r="5" fill="white" opacity="0.4"/>
+            </svg>
+          </div>
+        </div>
+        <div class="vehicle-body">
+          <h3 class="vehicle-name">BMW Serie 7<br>Pure Excellence</h3>
+          <p class="vehicle-desc">El equilibrio entre elegancia atemporal y tecnología de vanguardia. Espacio, silencio y discreción para el profesional que no acepta compromisos.</p>
+          <div class="vehicle-specs">
+            <div class="spec">
+              <span class="spec-key">Asientos traseros</span>
+              <span class="spec-val">Butacas reclinables</span>
+            </div>
+            <div class="spec">
+              <span class="spec-key">Conectividad</span>
+              <span class="spec-val">Wi-Fi 5G + USB-C</span>
+            </div>
+            <div class="spec">
+              <span class="spec-key">Privacidad</span>
+              <span class="spec-val">Cristales tintados</span>
+            </div>
+            <div class="spec">
+              <span class="spec-key">Climatización</span>
+              <span class="spec-val">4 zonas independientes</span>
+            </div>
+          </div>
+          <button class="btn-vehicle">
+            Ver detalles
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Vehículo 2 -->
+      <div class="vehicle-card">
+        <div class="vehicle-image">
+          <div class="vehicle-image-bg vehicle-img-2"></div>
+          <span class="vehicle-badge-top">Sport Executive</span>
+          <div class="car-placeholder">
+            <svg width="180" height="60" viewBox="0 0 220 70" fill="none" xmlns="http://www.w3.org/2000/svg" opacity="0.35">
+              <rect x="20" y="28" width="180" height="28" rx="4" fill="white"/>
+              <path d="M40 28 L65 6 L155 6 L180 28" fill="white" opacity="0.6"/>
+              <circle cx="55" cy="56" r="12" fill="none" stroke="white" stroke-width="2"/>
+              <circle cx="165" cy="56" r="12" fill="none" stroke="white" stroke-width="2"/>
+              <circle cx="55" cy="56" r="5" fill="white" opacity="0.4"/>
+              <circle cx="165" cy="56" r="5" fill="white" opacity="0.4"/>
+            </svg>
+          </div>
+        </div>
+        <div class="vehicle-body">
+          <h3 class="vehicle-name">BMW Serie 7<br>M Sport</h3>
+          <p class="vehicle-desc">Carácter deportivo sin renunciar al lujo ejecutivo. Para el directivo que aprecia la performance y la imagen de marca en cada desplazamiento.</p>
+          <div class="vehicle-specs">
+            <div class="spec">
+              <span class="spec-key">Pantallas traseras</span>
+              <span class="spec-val">Dual 5.5" HD</span>
+            </div>
+            <div class="spec">
+              <span class="spec-key">Audio</span>
+              <span class="spec-val">Bowers & Wilkins</span>
+            </div>
+            <div class="spec">
+              <span class="spec-key">Iluminación</span>
+              <span class="spec-val">Ambiental 36 colores</span>
+            </div>
+            <div class="spec">
+              <span class="spec-key">Maletero</span>
+              <span class="spec-val">600 l. ampliable</span>
+            </div>
+          </div>
+          <button class="btn-vehicle">
+            Ver detalles
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Vehículo 3 -->
+      <div class="vehicle-card">
+        <div class="vehicle-image">
+          <div class="vehicle-image-bg vehicle-img-3"></div>
+          <span class="vehicle-badge-top">Top of the Range</span>
+          <div class="car-placeholder">
+            <svg width="180" height="60" viewBox="0 0 220 70" fill="none" xmlns="http://www.w3.org/2000/svg" opacity="0.35">
+              <rect x="20" y="30" width="180" height="26" rx="4" fill="white"/>
+              <path d="M40 30 L62 5 L158 5 L180 30" fill="white" opacity="0.6"/>
+              <circle cx="55" cy="56" r="12" fill="none" stroke="white" stroke-width="2"/>
+              <circle cx="165" cy="56" r="12" fill="none" stroke="white" stroke-width="2"/>
+              <circle cx="55" cy="56" r="5" fill="white" opacity="0.4"/>
+              <circle cx="165" cy="56" r="5" fill="white" opacity="0.4"/>
+            </svg>
+          </div>
+        </div>
+        <div class="vehicle-body">
+          <h3 class="vehicle-name">BMW Serie 7<br>M Sport Pro</h3>
+          <p class="vehicle-desc">La expresión más alta del servicio eDEL. Configuración VIP con el mayor nivel de personalización para los momentos que no admiten ningún compromiso.</p>
+          <div class="vehicle-specs">
+            <div class="spec">
+              <span class="spec-key">Asiento Executivo</span>
+              <span class="spec-val">Masaje + reclinación total</span>
+            </div>
+            <div class="spec">
+              <span class="spec-key">Partición</span>
+              <span class="spec-val">Mampara privacidad</span>
+            </div>
+            <div class="spec">
+              <span class="spec-key">Mesa de trabajo</span>
+              <span class="spec-val">Integrada retráctil</span>
+            </div>
+            <div class="spec">
+              <span class="spec-key">Climatización</span>
+              <span class="spec-val">Control app desde 20 min</span>
+            </div>
+          </div>
+          <button class="btn-vehicle">
+            Ver detalles
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider-line"></div>
+
+
+<!-- ══════════════════════════════════════════
+     SERVICIOS
+══════════════════════════════════════════ -->
+<section class="section-light" id="servicios">
+  <div class="container">
+
+    <div class="services-layout">
+
+      <!-- Left: sticky intro -->
+      <div class="services-left">
+        <div class="section-tag-line">
+          <span class="section-tag">Servicios</span>
+        </div>
+        <h2 class="section-title">Cada trayecto tiene sus propias exigencias</h2>
+        <p class="section-desc">eDEL adapta su servicio a tu agenda, no al revés. Cinco modalidades de transfer diseñadas para los momentos que más importan.</p>
+        <div style="margin-top: 2.5rem;">
+          <button class="btn-primary" style="display: inline-block;">Ver todos los servicios</button>
+        </div>
+      </div>
+
+      <!-- Right: service cards -->
+      <div>
+        <div class="services-grid">
+
+          <div class="service-card">
+            <div class="service-icon-wrap">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9a9590" stroke-width="1.5">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+              </svg>
+            </div>
+            <h3 class="service-title">Transfer Punto a Punto</h3>
+            <p class="service-desc">Traslado directo entre dos destinos con total previsibilidad. Tu conductor, tu ruta, tu hora.</p>
+            <ul class="service-features-list">
+              <li class="service-feature">Seguimiento en tiempo real</li>
+              <li class="service-feature">Confirmación inmediata</li>
+              <li class="service-feature">Sin sorpresas en el precio</li>
+            </ul>
+            <span class="service-cta">Reservar →</span>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon-wrap">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9a9590" stroke-width="1.5">
+                <path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 012 5.18 2 2 0 014 3h3a2 2 0 012 1.72c.13 1 .4 1.97.76 2.9a2 2 0 01-.45 2.11L8.09 11a16 16 0 006.91 6.91l1.27-1.27a2 2 0 012.11-.45c.93.36 1.9.63 2.9.76A2 2 0 0122 19z"/>
+              </svg>
+            </div>
+            <h3 class="service-title">Transfer Aeropuerto</h3>
+            <p class="service-desc">Monitorización de vuelos en tiempo real. Tu conductor adapta el horario automáticamente.</p>
+            <ul class="service-features-list">
+              <li class="service-feature">15 min de espera incluidos</li>
+              <li class="service-feature">Meet & Greet en terminal</li>
+              <li class="service-feature">Gestión de equipaje</li>
+            </ul>
+            <span class="service-cta">Reservar →</span>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon-wrap">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9a9590" stroke-width="1.5">
+                <path d="M3 12a9 9 0 1018 0 9 9 0 00-18 0z"/><path d="M12 8v4l3 3"/>
+              </svg>
+            </div>
+            <h3 class="service-title">Servicio por Horas</h3>
+            <p class="service-desc">Contrata vehículo y conductor por franjas horarias con total libertad de movimiento.</p>
+            <ul class="service-features-list">
+              <li class="service-feature">Mínimo 2 horas</li>
+              <li class="service-feature">Radio de acción configurable</li>
+              <li class="service-feature">Extensión en tiempo real</li>
+            </ul>
+            <span class="service-cta">Reservar →</span>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon-wrap">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9a9590" stroke-width="1.5">
+                <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
+              </svg>
+            </div>
+            <h3 class="service-title">Soluciones Corporativas</h3>
+            <p class="service-desc">Gestión centralizada para flotas empresariales. Facturación mensual y reporting integrado.</p>
+            <ul class="service-features-list">
+              <li class="service-feature">Cuenta corporativa dedicada</li>
+              <li class="service-feature">Facturación centralizada</li>
+              <li class="service-feature">Partnership a largo plazo</li>
+            </ul>
+            <span class="service-cta">Contactar →</span>
+          </div>
+
+        </div>
+
+        <!-- 5th card full width -->
+        <div style="margin-top: 1px;">
+          <div class="service-card" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center;">
+            <div>
+              <div class="service-icon-wrap" style="margin-bottom: 1rem;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9a9590" stroke-width="1.5">
+                  <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+                </svg>
+              </div>
+              <h3 class="service-title">Entre Ciudades</h3>
+              <p class="service-desc">Convierte el trayecto en tiempo productivo. Wi-Fi 5G, privacidad garantizada y oficina en movimiento entre Madrid, Barcelona, Valencia y más.</p>
+            </div>
+            <div>
+              <ul class="service-features-list">
+                <li class="service-feature">Wi-Fi 5G durante todo el trayecto</li>
+                <li class="service-feature">Paradas planificadas sin coste extra</li>
+                <li class="service-feature">Privacidad garantizada para llamadas</li>
+                <li class="service-feature">Madrid · Barcelona · Valencia y más</li>
+              </ul>
+              <span class="service-cta" style="margin-top: 1rem; display: inline-flex;">Reservar trayecto →</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-line"></div>
+
+
+<!-- ══════════════════════════════════════════
+     PROCESO
+══════════════════════════════════════════ -->
+<section class="section-dark" id="como-funciona">
+  <div class="container">
+
+    <div class="section-header centered">
+      <div class="section-tag-line">
+        <span class="section-tag">Proceso</span>
+      </div>
+      <h2 class="section-title section-title-light">Reserva en 4 pasos</h2>
+      <p class="section-desc centered" style="color: rgba(255,255,255,0.42);">Diseñado para que confirmes tu traslado en menos de 2 minutos, desde cualquier dispositivo y sin ningún intermediario.</p>
+    </div>
+
+    <div class="process-grid">
+
+      <div class="process-step">
+        <div class="step-circle"><span class="step-num">1</span></div>
+        <h4 class="step-title">Elige tu servicio</h4>
+        <p class="step-desc">Selecciona el tipo de traslado, fecha, hora de recogida y destino desde la web o la app eDEL.</p>
+      </div>
+
+      <div class="process-step">
+        <div class="step-circle"><span class="step-num">2</span></div>
+        <h4 class="step-title">Elige tu vehículo</h4>
+        <p class="step-desc">Selecciona el BMW Serie 7 que mejor se adapta: Pure Excellence, M Sport o M Sport Pro.</p>
+      </div>
+
+      <div class="process-step">
+        <div class="step-circle"><span class="step-num">3</span></div>
+        <h4 class="step-title">Confirmación inmediata</h4>
+        <p class="step-desc">Recibes confirmación en segundos con los datos de tu conductor, matrícula y hora de llegada.</p>
+      </div>
+
+      <div class="process-step">
+        <div class="step-circle"><span class="step-num">4</span></div>
+        <h4 class="step-title">Tu conductor te espera</h4>
+        <p class="step-desc">Sigue el trayecto en tiempo real desde la app. Tu conductor ya sabe tu vuelo y tus preferencias.</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<div class="divider-line"></div>
+
+
+<!-- ══════════════════════════════════════════
+     APP
+══════════════════════════════════════════ -->
+<section class="section-mid" id="app">
+  <div class="container">
+
+    <div class="app-layout">
+
+      <!-- Phone mockup -->
+      <div class="app-phone-wrap">
+        <div class="app-phone-glow"></div>
+        <div class="app-phone">
+          <div class="app-phone-notch">
+            <div class="app-phone-notch-bar"></div>
+          </div>
+          <div class="app-screen">
+
+            <div class="app-screen-header">
+              <div class="app-screen-logo-icon">
+                <svg width="14" height="14" viewBox="0 0 40 40" fill="none">
+                  <circle cx="20" cy="20" r="18" stroke="#C47A2C" stroke-width="1.5"/>
+                  <path d="M12 10h16l-7.5 9L12 10z" stroke="white" stroke-width="1" fill="none"/>
+                  <path d="M12 30h16l-7.5-9L12 30z" stroke="white" stroke-width="1" fill="none"/>
+                </svg>
+              </div>
+              <span class="app-screen-brand">eDEL</span>
+            </div>
+
+            <div class="app-screen-map">
+              <div class="map-grid-h"></div>
+              <div class="map-grid-h"></div>
+              <div class="map-grid-v"></div>
+              <div class="map-grid-v"></div>
+              <div class="map-route"></div>
+              <div class="map-dot"></div>
+              <div class="map-dest"></div>
+            </div>
+
+            <div class="app-notification">
+              <div class="app-notif-title">Sr. Ferrer</div>
+              <div class="app-notif-body">Su conductor llegará en 5 minutos · BMW Serie 7 Negro</div>
+            </div>
+
+            <div class="app-options">
+              <div class="app-option active">eDEL Lux</div>
+              <div class="app-option">GDel Black</div>
+              <div class="app-option">eDEL SUV</div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- App content -->
+      <div class="app-content">
+
+        <div class="section-tag-line">
+          <span class="section-tag">App eDEL</span>
+        </div>
+
+        <h2 class="app-tagline">La tecnología más avanzada es la que no <em>interfiere</em>, sino que sirve.</h2>
+
+        <p class="app-body">Gestiona la climatización, iluminación ambiental y música del habitáculo directamente desde tu smartphone. Sin interactuar con el conductor. Con el control total que tu estilo de vida exige.</p>
+
+        <ul class="app-features">
+          <li class="app-feature-item">Reserva en menos de 60 segundos</li>
+          <li class="app-feature-item">Seguimiento del vehículo en tiempo real</li>
+          <li class="app-feature-item">Control del habitáculo: temperatura, luz y música</li>
+          <li class="app-feature-item">Historial de viajes y facturación integrada</li>
+          <li class="app-feature-item">Notificaciones proactivas sobre tu conductor</li>
+          <li class="app-feature-item">Integración con calendarios corporativos</li>
+        </ul>
+
+        <div class="app-store-group">
+          <button class="store-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+            </svg>
+            App Store
+          </button>
+          <button class="store-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3.18 23.76c.3.17.64.18.96.02l13.12-7.38-2.82-2.82-11.26 10.18zm-1.14-20.4C1.7 3.72 1.5 4.1 1.5 4.6v14.8c0 .5.2.88.54 1.24l.06.06L9.68 12l-7.58-8.7-.06.06zm19.2 8.7l-2.8-1.58-3.16 3.16 3.16 3.17 2.82-1.59c.8-.45.8-1.71-.02-2.16zM4.14.49L17.26 7.87l-2.82 2.82L3.18.51c.3-.18.66-.17.96-.02z"/>
+            </svg>
+            Google Play
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-line"></div>
+
+
+<!-- ══════════════════════════════════════════
+     TESTIMONIOS
+══════════════════════════════════════════ -->
+<section class="section-dark">
+  <div class="container">
+
+    <div class="section-header centered">
+      <div class="section-tag-line">
+        <span class="section-tag">Confían en nosotros</span>
+      </div>
+      <h2 class="section-title section-title-light">Lo que dicen quienes<br>ya viajan con eDEL</h2>
+    </div>
+
+    <div class="trust-grid">
+
+      <div class="trust-card">
+        <div class="trust-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="trust-quote">"Por fin un servicio de transfer que entiende que mi tiempo es mi recurso más valioso. Sin esperas, sin fricciones. Exactamente lo que necesitaba."</p>
+        <div class="trust-author">
+          <span class="trust-name">Alejandro M.</span>
+          <span class="trust-role">CTO · Empresa tecnológica, Barcelona</span>
+        </div>
+      </div>
+
+      <div class="trust-card">
+        <div class="trust-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="trust-quote">"Tenemos cuenta corporativa y ha simplificado completamente la gestión de traslados del equipo directivo. La facturación centralizada es un diferencial enorme."</p>
+        <div class="trust-author">
+          <span class="trust-name">Carmen R.</span>
+          <span class="trust-role">Directora de Operaciones · Multinacional, Madrid</span>
+        </div>
+      </div>
+
+      <div class="trust-card">
+        <div class="trust-stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="trust-quote">"El control desde la app es brillante. Llegué al hotel con la temperatura perfecta, la música que quería y sin intercambiar una sola palabra con el conductor."</p>
+        <div class="trust-author">
+          <span class="trust-name">Marc B.</span>
+          <span class="trust-role">Partner · Consultoría estratégica, Barcelona</span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<div class="divider-line"></div>
+
+
+<!-- ══════════════════════════════════════════
+     FAQ
+══════════════════════════════════════════ -->
+<section class="section-light" id="faq">
+  <div class="container">
+
+    <div class="section-header centered">
+      <div class="section-tag-line">
+        <span class="section-tag">Preguntas frecuentes</span>
+      </div>
+      <h2 class="section-title">Cero incertidumbre<br>antes de tu primer viaje</h2>
+    </div>
+
+    <div class="faq-layout">
+
+      <div class="faq-item open">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          ¿Con cuánta antelación debo hacer mi reserva?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">Puedes reservar con hasta 6 meses de antelación o en menos de 60 minutos si la flota está disponible. Para garantizar el vehículo de tu elección, recomendamos un mínimo de 24 horas. Para servicios corporativos recurrentes, gestionamos reservas abiertas con prioridad.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          ¿Qué ocurre si mi vuelo sufre un retraso?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">eDEL monitoriza todos los vuelos en tiempo real. Si tu vuelo se retrasa, tu conductor actualiza automáticamente la hora de recogida sin coste adicional. Los primeros 15 minutos de espera están siempre incluidos en el servicio, sin cargo y sin necesidad de avisar.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          ¿Puedo controlar la temperatura o la música del vehículo?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">Sí. A través de la app eDEL puedes ajustar la climatización, iluminación ambiental y música del habitáculo de forma autónoma durante el trayecto. El conductor se dedica exclusivamente a conducir: tú gestionas tu espacio.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          ¿Cómo funciona la facturación para empresas?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">Las empresas disponen de un Área Privada desde la que gestionar todos los viajes del equipo, con facturación mensual centralizada, reportes de uso y condiciones de partnership. Contacta con nuestro equipo corporativo para activar una cuenta empresarial.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          ¿Qué incluye el precio del servicio?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">El precio es cerrado y sin sorpresas: vehículo BMW Serie 7, conductor profesional certificado, Wi-Fi 5G, agua mineral, combustible o carga eléctrica y seguros completos. Los peajes, parkings y esperas superiores a 15 minutos se informan antes de confirmar.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          ¿Puedo modificar o cancelar una reserva?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">Puedes modificar o cancelar sin cargo hasta 12 horas antes del servicio desde la app o el área privada web. Para cancelaciones con menos antelación, consulta nuestra política en las condiciones generales del servicio.</div>
+      </div>
+
+      <div class="faq-cta-block">
+        <p class="faq-cta-text">¿Listo para recuperar el control de tu tiempo?</p>
+        <button class="btn-primary" style="font-size: 0.82rem; padding: 1rem 2.8rem;">Reservar ahora</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     CTA BAND
+══════════════════════════════════════════ -->
+<section class="cta-band">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="cta-text">
+        <span class="tag">eDEL Powered by BMW</span>
+        <h2 class="cta-headline">Tu próximo traslado,<br>a otro nivel.</h2>
+        <p class="cta-sub">Únete a los directivos que ya han redefinido su movilidad ejecutiva.</p>
+      </div>
+      <div class="cta-actions">
+        <button class="btn-primary">Reservar ahora</button>
+        <button class="btn-outline-white">Soluciones corporativas</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+
+    <div class="footer-top">
+
+      <!-- Brand -->
+      <div>
+        <!-- Logo -->
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 1.5rem;">
+          <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="19" stroke="#C47A2C" stroke-width="1"/>
+            <path d="M12 8h16l-7.5 10L12 8z" stroke="white" stroke-width="1.2" fill="none"/>
+            <path d="M12 32h16l-7.5-10L12 32z" stroke="white" stroke-width="1.2" fill="none"/>
+            <line x1="12" y1="8" x2="28" y2="8" stroke="white" stroke-width="1.2"/>
+            <line x1="12" y1="32" x2="28" y2="32" stroke="white" stroke-width="1.2"/>
+          </svg>
+          <div>
+            <div style="font-family: var(--font-body); font-size: 1.1rem; font-weight: 300; letter-spacing: 0.2em; color: white; text-transform: uppercase;">eDEL</div>
+            <div style="font-size: 0.52rem; letter-spacing: 0.18em; color: var(--copper); text-transform: uppercase; margin-top: 2px;">Powered by BMW</div>
+          </div>
+        </div>
+        <p class="footer-brand-desc">Movilidad premium redefinida. Cada trayecto es una extensión de tu estilo de vida, respaldado por el ecosistema tecnológico BMW.</p>
+        <div class="footer-social">
+          <div class="social-btn">in</div>
+          <div class="social-btn">ig</div>
+          <div class="social-btn">X</div>
+        </div>
+      </div>
+
+      <!-- Sobre eDEL -->
+      <div>
+        <h4 class="footer-col-title">Sobre eDEL</h4>
+        <ul class="footer-links">
+          <li><span class="footer-link">Valores</span></li>
+          <li><span class="footer-link">Cómo funciona</span></li>
+          <li><span class="footer-link">Sostenibilidad</span></li>
+          <li><span class="footer-link">Empleos</span></li>
+          <li><span class="footer-link">Prensa</span></li>
+          <li><span class="footer-link">Confían en nosotros</span></li>
+        </ul>
+      </div>
+
+      <!-- Legal -->
+      <div>
+        <h4 class="footer-col-title">Legal</h4>
+        <ul class="footer-links">
+          <li><span class="footer-link">Condiciones generales</span></li>
+          <li><span class="footer-link">Aviso legal</span></li>
+          <li><span class="footer-link">Política de privacidad</span></li>
+          <li><span class="footer-link">Accesibilidad</span></li>
+        </ul>
+      </div>
+
+      <!-- Ayuda -->
+      <div>
+        <h4 class="footer-col-title">Ayuda</h4>
+        <ul class="footer-links">
+          <li><span class="footer-link">FAQs</span></li>
+          <li><span class="footer-link">Soporte</span></li>
+        </ul>
+        <div style="margin-top: 2.5rem;">
+          <h4 class="footer-col-title">Contacto</h4>
+          <p style="font-size: 0.8rem; color: rgba(255,255,255,0.35); font-weight: 300; line-height: 1.8;">hola@edelbmw.com<br>+34 900 000 000</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 eDEL Powered by BMW. Todos los derechos reservados.</p>
+      <div class="footer-bottom-links">
+        <span class="footer-bottom-link">Política de privacidad</span>
+        <span class="footer-bottom-link">Aviso legal</span>
+        <span class="footer-bottom-link">Cookies</span>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT — FAQ toggle (vanilla, sin dependencias)
+══════════════════════════════════════════ */
+<script>
+function toggleFaq(el) {
+  var item = el.parentElement;
+  var isOpen = item.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.faq-item').forEach(function(i) { i.classList.remove('open'); });
+  // Open clicked if was closed
+  if (!isOpen) { item.classList.add('open'); }
+}
+
+// Scroll-based nav opacity (subtle enhancement)
+window.addEventListener('scroll', function() {
+  var nav = document.querySelector('.edel-nav');
+  if (window.scrollY > 60) {
+    nav.style.borderBottomColor = 'rgba(196, 122, 44, 0.25)';
+  } else {
+    nav.style.borderBottomColor = 'rgba(196, 122, 44, 0.15)';
+  }
+});
+</script>
+
+</body>
+</html>
